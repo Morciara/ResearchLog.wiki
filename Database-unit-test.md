@@ -73,7 +73,7 @@ public class ProductRepostitoryTest {
        boolean result = repository.update(product);
 
        // validate the updated product
-       Assertions.assertsTrue(result  " could not update the product from the db"); 
+       Assertions.assertsTrue(result,  " could not update the product from the db"); 
 
        // validate updated fields in product 1
        Optional<Product> loadedProduct = repository.findById(1));
@@ -82,7 +82,28 @@ public class ProductRepostitoryTest {
        Assertions.assertsEquals(100, loadedProduct.getQuantity().intValue(), "product quantity s/b 100");
        Assertions.assertsEquals(5, loadedProduct.getVersion().intValue(), "product version s/b 5");
   }
-      
+
+  @Test
+  @DataSet("products.yml")
+  void testUpdateFailure() {
+       // update product and save it to the database
+       Product product = new Product(3, "This is Product 3", 100, 5);
+       boolean result = repository.update(product);
+
+       // validate the updated product
+       Assertions.assertsFalse(result, " should not have update the product"); 
+  }
+
+  @Test
+  @DataSet("products.yml")
+  void testDeleteSuccess() {
+       boolean result = repository.delete(1);
+       Assertions.assertsTrue(result,  " delete should return true on success"); 
+     
+  // validate the product has been deleted
+       Optional<Product> product = repository.findById(1));
+       Assertions.assertsFalse(product.isPresent(),  " product 1 should have been deleted"); 
+  }
       
 }
 ```

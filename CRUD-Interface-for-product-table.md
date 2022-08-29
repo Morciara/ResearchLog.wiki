@@ -1,3 +1,4 @@
+```Java
 public interface ProductRepository {
 
     Optional<Product>  findById(Integer id);
@@ -6,6 +7,8 @@ public interface ProductRepository {
     Product save(Product product);
     boolean delete(Integer id);
 }
+```
+
 
     
     

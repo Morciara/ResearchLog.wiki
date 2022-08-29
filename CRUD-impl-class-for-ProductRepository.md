@@ -1,5 +1,4 @@
-'''
-
+```Java
 @Repository
 public class ProductRepositoryImpl implements ProductRepository {
     private static final Logger logger = LogManager.getLogger(ProductRepositoryImpl.class);
@@ -55,8 +54,8 @@ public class ProductRepositoryImpl implements ProductRepository {
                product.getVersion(),
                product.getId()) == 1;
     }
+```
 
-'''
 
 
 

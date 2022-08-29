@@ -104,6 +104,13 @@ public class ProductRepostitoryTest {
        Optional<Product> product = repository.findById(1));
        Assertions.assertsFalse(product.isPresent(),  " product 1 should have been deleted"); 
   }
+
+ @Test
+  @DataSet("products.yml")
+  void testDeleteFailure() {
+       boolean result = repository.delete(3);
+       Assertions.assertsFalse(result,  " delete should return false because the delete failed"); 
+    }
       
 }
 ```

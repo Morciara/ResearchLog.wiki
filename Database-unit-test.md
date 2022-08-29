@@ -31,7 +31,7 @@ public class ProductRepostitoryTest {
       // validate the product values
       Product p = product.get();
       Assertions.assertsEquals(2, p.getId().intValue(), "product id s/b 2");
-      Assertions.assertsEquals("Product 2", p.getName, "product name s/b Product 2");
+      Assertions.assertsEquals("Product 2", p.getName(), "product name s/b Product 2");
       Assertions.assertsEquals(5, p.getQuantity().intValue(), "product quantity s/b 5");
       Assertions.assertsEquals(2, p.getVersion().intValue(), "product version s/b 2");
   }
@@ -47,19 +47,22 @@ public class ProductRepostitoryTest {
 @Test
   @DataSet("products.yml")
   void testSaveSuccess() {
-      
+       // create a new product and save it to the database
+       Product product = new Product("Product 5", 5);
+       product.setVersion(1);
+       Product savedProduct = repository.save(product);
 
-Optional<Product> product = repository.findById(2);
-      
-      //validate that we found it
-      Assertions.assertsTrue(product.isPresent(), " product 2 should be found");
+       // validate the saved product
+       Assertions.assertsEquals("Product 5", savedProduct.getName(), "product name s/b Product 5");
+       Assertions.assertsEquals(5, savedProduct.getQuantity().intValue(), "product quantity s/b 5");
 
-      // validate the product values
-      Product p = product.get();
-      Assertions.assertsEquals(2, p.getId().intValue(), "product id s/b 2");
-      Assertions.assertsEquals("Product 2", p.getName, "product name s/b Product 2");
-      Assertions.assertsEquals(5, p.getQuantity().intValue(), "product quantity s/b 5");
-      Assertions.assertsEquals(2, p.getVersion().intValue(), "product version s/b 2");
+       // validate that we can get it back out of the database
+       Optional<Product> loadedProduct = repository.findById(savedProduct.getId());
+       
+       Assertions.assertsTrue(loadedProduct.isPresent(), " could not reload product from the db");
+       Assertions.assertsEquals("Product 5", loadedProduct.getName(), "product name s/b Product 5");
+       Assertions.assertsEquals(5, loadedProduct.getQuantity().intValue(), "product quantity s/b 5");
+       Assertions.assertsEquals(1, loadedProduct.getVersion().intValue(), "product version s/b 1");
   }
 
       

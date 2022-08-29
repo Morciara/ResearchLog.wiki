@@ -1,4 +1,5 @@
-'@ExtendWith({DBUnitExtension.class, SpringExtension.class})
+```Java
+@ExtendWith({DBUnitExtension.class, SpringExtension.class})
 @SpringBootTest
 @ActiveProfiles("test")
 public class xxxRepostitoryTest {
@@ -18,4 +19,5 @@ public class xxxRepostitoryTest {
   void testFindAll() {
       List<Product> products = repository.findAll()
       Assertions.assertsEquals(2, products.size(), "we should find 2 products in the the db");
-}'
+}
+```

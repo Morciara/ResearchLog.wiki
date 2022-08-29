@@ -54,6 +54,31 @@ public class ProductRepositoryImpl implements ProductRepository {
                product.getVersion(),
                product.getId()) == 1;
     }
+
+  @Override
+   public boolean save(Product product) {
+      //build the product parameters we want to save
+      Map<String, Object> parameters = new HashMap<>(1);
+      parameters.put("name", product.getName());
+      parameters.put("quantity", product.getQuantity());
+      parameters.put("version", product.getVersion());
+
+      //execute the query and get the generated key
+      Number newId = simpleJdbcInsert.executeAndReturnKey(parameters);
+      
+      logger.info("Inserting product into database, generated key is: {}", newId);
+
+      // update the product's ID with the new key
+      product.setID((Integer) newId);
+
+      //return the complete product
+      return product;
+  }
+
+ @Override
+   public boolean delete(Integer id) {
+       return jdbcTemplate.update ("DELETE FROM products WHERE id = ?", id) == 1;
+    }
 ```
 
 

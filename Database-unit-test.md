@@ -65,6 +65,23 @@ public class ProductRepostitoryTest {
        Assertions.assertsEquals(1, loadedProduct.getVersion().intValue(), "product version s/b 1");
   }
 
+  @Test
+  @DataSet("products.yml")
+  void testUpdateSuccess() {
+       // update product and save it to the database
+       Product product = new Product(1, "This is Product 1", 100, 5);
+       boolean result = repository.update(product);
+
+       // validate the updated product
+       Assertions.assertsTrue(result  " could not update the product from the db"); 
+
+       // validate updated fields in product 1
+       Optional<Product> loadedProduct = repository.findById(1));
+       Assertions.assertsTrue(loadedProduct.isPresent(), " could not reload product from the db");
+       Assertions.assertsEquals("This is Product 1", loadedProduct.getName(), "product name s/b This is Product 1");
+       Assertions.assertsEquals(100, loadedProduct.getQuantity().intValue(), "product quantity s/b 100");
+       Assertions.assertsEquals(5, loadedProduct.getVersion().intValue(), "product version s/b 5");
+  }
       
       
 }

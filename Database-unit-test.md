@@ -2,7 +2,7 @@
 @ExtendWith({DBUnitExtension.class, SpringExtension.class})
 @SpringBootTest
 @ActiveProfiles("test")
-public class xxxRepostitoryTest {
+public class ProductRepostitoryTest {
   @Autowired
   private DataSource dataSource
   

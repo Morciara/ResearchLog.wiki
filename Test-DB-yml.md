@@ -1,3 +1,5 @@
+should be saved as src/test/resources/datasets/product.yml 
+
 products:
   - id: 1
     name: "Product 1"

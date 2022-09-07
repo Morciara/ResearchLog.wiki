@@ -23,7 +23,7 @@ public class SourceRepositoryImpl implements SourceRepository {
                   Source s = new Source ();
                   s.sourceId(rs.getInt("sourceId"));
                   s.setLibraryId(rs.getInt("libraryId"));
-                  s.setName(rs.getString("name"));
+                  s.setSourceName(rs.getString("sourceName"));
                   s.setAuthorName(rs.getString("authorName"));
                   s.setCallNbr(rs.getString("callNbr"));
                   s.setWebSite(rs.getString("webSite"));
@@ -43,7 +43,7 @@ public class SourceRepositoryImpl implements SourceRepository {
                     Source.source= new Source();
                     source.sourceId(rs.getInt("sourceId"));
                     source.setLibraryId(rs.getInt("libraryId"));
-                    source.setName(rs.getString("name"));
+                    source.setSourceName(rs.getString("sourceName"));
                     source.setAuthorName(rs.getString("authorName"));
                     source.setCallNbr(rs.getString("callNbr"));
                     source.setWebSite(rs.getString("webSite"));

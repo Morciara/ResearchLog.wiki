@@ -24,10 +24,10 @@ public class SourceRepositoryImpl implements SourceRepository {
                   s.sourceId(rs.getInt("sourceId"));
                   s.setLibraryId(rs.getInt("libraryId"));
                   s.setName(rs.getString("name"));
-                  s.setAuthorName(rs.getInt("authorName"));
-                  s.setCallNbr(rs.getInt("callNbr"));
-                  s.setWebSite(rs.getInt("webSite"));
-                  s.setNotes(rs.getInt("notes"));
+                  s.setAuthorName(rs.getString("authorName"));
+                  s.setCallNbr(rs.getString("callNbr"));
+                  s.setWebSite(rs.getString("webSite"));
+                  s.setNotes(rs.getString("notes"));
                   return s;
                  });
            return Optional.of(source);
@@ -37,15 +37,18 @@ public class SourceRepositoryImpl implements SourceRepository {
    }
    
    @Override
-   public List<Product> findAll() {
-       return jdbcTemplate.query ("SELECT * FROM products",
+   public List<Source> findAll() {
+       return jdbcTemplate.query ("SELECT * FROM source",
                 (rs, rowNumber) -> {
-                    Product.product = new Product();
-                    product.setId(rs.getInt("id"));
-                    product.setName(rs.getString("name")); 
-                    product.setQuantity(rs.getInt("quantity"));
-                    product.setVersion(rs.getInt("version"));
-                    return product;
+                    Source.source= new Source();
+                    source.sourceId(rs.getInt("sourceId"));
+                    source.setLibraryId(rs.getInt("libraryId"));
+                    source.setName(rs.getString("name"));
+                    source.setAuthorName(rs.getString("authorName"));
+                    source.setCallNbr(rs.getString("callNbr"));
+                    source.setWebSite(rs.getString("webSite"));
+                    source.setNotes(rs.getString("notes"));
+                    return source;
                   });
   }
 

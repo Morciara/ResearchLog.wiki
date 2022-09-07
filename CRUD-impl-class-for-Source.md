@@ -1,7 +1,7 @@
 ```Java
 @Repository
-public class ProductRepositoryImpl implements ProductRepository {
-    private static final Logger logger = LogManager.getLogger(ProductRepositoryImpl.class);
+public class SourceRepositoryImpl implements SourceRepository {
+    private static final Logger logger = LogManager.getLogger(SourceRepositoryImpl .class);
     
     private final JdbcTemplate jbdcTemplate;
     private final SimpleJdbcInsert simpleJdbcInsert;
@@ -10,8 +10,8 @@ public class ProductRepositoryImpl implements ProductRepository {
           this.jdbcTemplate = jdbcTemplate;
           //Build a SimpleJdbcInsert object from the specified data source
           this.simpleJdbcInsert = new SimpleJdbcInsert(dataSource)
-                  .withTableName("products")
-                  .usingGeneratedKeyColumns("id");
+                  .withTableName("source")
+                  .usingGeneratedKeyColumns("sourceId");
     }
 
     @Override
@@ -20,14 +20,17 @@ public class ProductRepositoryImpl implements ProductRepository {
          Source source = jdbcTemplate.queryForObject("SELECT * FROM source WHERE id = ?", 
                  new Object[]{id},
                  (rs, rowNum) -> {
-                  Source p = new Source ();
-                  p.setId(rs.getInt("id"));
-                  p.setName(rs.getString("name"));
-                  p.setQuantity(rs.getInt("quantity"));
-                  p.setVerstion(rs.getInt("version"));
-                  return p;
+                  Source s = new Source ();
+                  s.sourceId(rs.getInt("sourceId"));
+                  s.setLibraryId(rs.getInt("libraryId"));
+                  s.setName(rs.getString("name"));
+                  s.setAuthorName(rs.getInt("authorName"));
+                  s.setCallNbr(rs.getInt("callNbr"));
+                  s.setWebSite(rs.getInt("webSite"));
+                  s.setNotes(rs.getInt("notes"));
+                  return s;
                  });
-           return Optional.of(product);
+           return Optional.of(source);
           } catch (EmptyResultDataAccessException e) {
               return Optional.empty();
           }

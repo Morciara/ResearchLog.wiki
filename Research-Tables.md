@@ -1,3 +1,4 @@
+```SQL
 CREATE TABLE IF NOT EXISTS source(
    sourceId INTEGER   NOT NULL AUTO_INCREMENT,
    libraryId INTEGER NOT NULL,
@@ -29,3 +30,4 @@ CREATE TABLE IF NOT EXISTS researchLog(
    family VARCHAR(30),
    researchDate DATE
    PRIMARY KEY (researchLogId )
+---

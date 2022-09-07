@@ -30,4 +30,3 @@ CREATE TABLE IF NOT EXISTS researchLog(
    family VARCHAR(30),
    researchDate DATE
    PRIMARY KEY (researchLogId )
----
